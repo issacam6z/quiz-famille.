@@ -1,0 +1,12 @@
+{
+  "name": "quiz-famille",
+  "version": "1.0.0",
+  "description": "Site de quiz multijoueur pour amis et famille.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

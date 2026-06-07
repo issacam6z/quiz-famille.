@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Famille</title>
+  <meta name="description" content="Quiz Famille est un site de quiz en direct pour jouer avec les amis et la famille, creer des comptes, lancer des parties et partager un code de jeu.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Quiz Famille">
+  <meta property="og:description" content="Cree ton quiz, lance une partie et joue avec tes amis ou ta famille avec un code.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#ffd84d">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div class="brand-row">
+        <div class="brand-mark">Q</div>
+        <span>Quiz Famille</span>
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">Soirees, anniversaires, repas de famille</p>
+        <h1>Un quiz rapide a lancer avec les amis et la famille.</h1>
+        <p>Creer un compte, fabrique ton quiz, genere un code de partie et laisse tout le monde rejoindre avec son pseudo.</p>
+      </div>
+      <div class="live-card" aria-label="Apercu de partie">
+        <div class="pin-label">Code partie</div>
+        <div class="pin-code" id="previewCode">482913</div>
+        <div class="mini-question">Qui connait le mieux la famille ?</div>
+        <div class="answer-grid preview">
+          <button>Souvenirs</button>
+          <button>Musique</button>
+          <button>Films</button>
+          <button>Defis</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <nav class="topbar">
+        <button class="tab active" data-view="authView">Compte</button>
+        <button class="tab" data-view="dashboardView">Mes quiz</button>
+        <button class="tab" data-view="joinView">Rejoindre</button>
+        <button class="ghost-button" id="logoutBtn" hidden>Deconnexion</button>
+      </nav>
+
+      <section id="authView" class="view active">
+        <div class="split">
+          <form class="panel" id="signupForm">
+            <h2>Creer un compte</h2>
+            <label>Nom
+              <input name="name" autocomplete="name" required placeholder="Ex : Sarah">
+            </label>
+            <label>Email
+              <input name="email" type="email" autocomplete="email" required placeholder="sarah@email.fr">
+            </label>
+            <label>Mot de passe
+              <input name="password" type="password" autocomplete="new-password" minlength="4" required placeholder="4 caracteres minimum">
+            </label>
+            <button type="submit" class="primary-button">S'inscrire</button>
+          </form>
+
+          <form class="panel" id="loginForm">
+            <h2>Connexion</h2>
+            <label>Email
+              <input name="email" type="email" autocomplete="email" required>
+            </label>
+            <label>Mot de passe
+              <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit" class="primary-button blue">Se connecter</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="dashboardView" class="view">
+        <div class="dashboard-head">
+          <div>
+            <p class="eyebrow">Studio</p>
+            <h2 id="welcomeTitle">Mes quiz</h2>
+          </div>
+          <button class="primary-button" id="newQuizBtn">Nouveau quiz</button>
+        </div>
+
+        <div class="quiz-layout">
+          <aside class="panel quiz-list-panel">
+            <h3>Bibliotheque</h3>
+            <div id="quizList" class="quiz-list"></div>
+          </aside>
+
+          <section class="panel editor-panel">
+            <div class="editor-head">
+              <input id="quizTitle" class="title-input" placeholder="Titre du quiz">
+              <button class="ghost-button" id="saveQuizBtn">Enregistrer</button>
+              <button class="primary-button blue" id="hostQuizBtn">Lancer</button>
+            </div>
+
+            <form id="questionForm" class="question-form">
+              <label>Question
+                <input name="text" required placeholder="Ex : Qui arrive toujours en retard ?">
+              </label>
+              <div class="answers-form">
+                <label>Reponse A<input name="a" required></label>
+                <label>Reponse B<input name="b" required></label>
+                <label>Reponse C<input name="c" required></label>
+                <label>Reponse D<input name="d" required></label>
+              </div>
+              <label>Bonne reponse
+                <select name="correct">
+                  <option value="0">A</option>
+                  <option value="1">B</option>
+                  <option value="2">C</option>
+                  <option value="3">D</option>
+                </select>
+              </label>
+              <button type="submit" class="primary-button">Ajouter la question</button>
+            </form>
+
+            <div id="questionList" class="question-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="joinView" class="view">
+        <form class="panel join-panel" id="joinForm">
+          <p class="eyebrow">Joueur</p>
+          <h2>Rejoindre une partie</h2>
+          <label>Code
+            <input name="code" required maxlength="6" inputmode="numeric" placeholder="482913">
+          </label>
+          <label>Pseudo
+            <input name="nickname" required placeholder="Ton pseudo">
+          </label>
+          <button type="submit" class="primary-button blue">Entrer</button>
+        </form>
+      </section>
+
+      <section id="gameView" class="view">
+        <div class="game-stage">
+          <div class="game-top">
+            <span id="gameCode">Code 000000</span>
+            <span id="timer">20s</span>
+            <span id="score">0 pts</span>
+          </div>
+          <h2 id="gameQuestion">Question</h2>
+          <div id="gameAnswers" class="answer-grid"></div>
+          <div id="feedback" class="feedback"></div>
+          <div class="leaderboard">
+            <h3>Classement</h3>
+            <ol id="leaderboardList"></ol>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
